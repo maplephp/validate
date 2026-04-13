@@ -216,7 +216,7 @@ class ValidationChain
     private array $error = [];
     private array $errorArgs = [];
 
-    /**
+	/**
      * Constructor for the ValidationChain class.
      *
      * @param mixed $value The initial value to be validated.
@@ -440,4 +440,5 @@ class ValidationChain
     {
         $this->describe($description);
     }
+
 }

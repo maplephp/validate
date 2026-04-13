@@ -567,6 +567,9 @@ class Validator implements InpInterface
      */
     public function isJson(): bool
     {
+		if(!is_string($this->value) && !is_numeric($this->value)) {
+			return false;
+		}
         json_decode($this->value);
         return json_last_error() === JSON_ERROR_NONE;
     }
