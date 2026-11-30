@@ -252,14 +252,18 @@ As default you can validate against a date format like this "Y-m-d"
 ```php
 Validator::value("2022-02-13")->isDate();
 ```
-Custom date validation  
+Use `date()` or `isDate()` with a custom format.
 ```php
-Validator::value("2022/02/13 14:15")->isDate(Y/m/d H:i);
+Validator::value("13/02/2022")->date("d/m/Y");
 ```
 
 ### Check if it's a valid date and time
+`dateTime()` defaults to `Y-m-d H:i:s`, the format used by `isDateWithTime()`.
+Pass `Y-m-d H:i` as the first argument to validate a date and time given in hours and minutes.
+Use `isDate(format: "Y-m-d H:i")` to pass the format by name.
 ```php
 Validator::value("2022-02-13 14:15:58")->isDateWithTime();
+Validator::value("2022-02-13 14:15")->dateTime("Y-m-d H:i");
 ```
 
 ### Check if it's a valid time

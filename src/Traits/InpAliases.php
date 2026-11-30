@@ -38,12 +38,13 @@ trait InpAliases
 
     public function dateTime(): bool
     {
-        return $this->dateTime();
+        // Keep the zero-argument signature for subclasses and accept positional rule arguments.
+        return func_num_args() === 0 ? $this->isDateWithTime() : $this->isDate(func_get_arg(0));
     }
 
     public function date(string $format = "Y-m-d"): bool
     {
-        return $this->isDate();
+        return $this->isDate($format);
     }
 
     public function hex(): bool
@@ -63,7 +64,7 @@ trait InpAliases
 
     public function validVersion(bool $strict = false): bool
     {
-        return $this->isValidVersion();
+        return $this->isValidVersion($strict);
     }
 
     public function moreThan(float|int $num): bool
