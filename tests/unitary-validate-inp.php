@@ -267,4 +267,60 @@ $unit->group("MaplePHP input validate test", function(TestCase $case) {
     //echo $inst->listAllProxyMethods(Validator::class, "not", isolateClass: true);
 });
 
+$unit->group("Date and version validation aliases", function(TestCase $case) {
+    $case->add(Validator::value("13/02/2022")->date("d/m/Y"), [
+        "equal" => [true],
+    ], "Accept a date in the supplied format");
+
+    $case->add(Validator::value("2022-02-13")->date("d/m/Y"), [
+        "equal" => [false],
+    ], "Reject a date in a different format");
+
+    $case->add(Validator::value("2022-02-13 14:15:58")->dateTime(), [
+        "equal" => [true],
+    ], "Accept seconds in the default date and time format");
+
+    $case->add(Validator::value("2022-02-13 14:15")->dateTime(), [
+        "equal" => [false],
+    ], "Require seconds in the default date and time format");
+
+    $case->add(Validator::value("2022-02-13 14:15")->dateTime("Y-m-d H:i"), [
+        "equal" => [true],
+    ], "Accept a date and time in the supplied format");
+
+    $case->add(Validator::value("2022-02-13 14:15:58")->dateTime("Y-m-d H:i"), [
+        "equal" => [false],
+    ], "Reject seconds when the supplied format omits them");
+
+    $validator = new class ("13/02/2022 14:15") extends Validator {
+        public function dateTime(): bool
+        {
+            return $this->isDate("d/m/Y H:i");
+        }
+    };
+    $case->add($validator->dateTime(), [
+        "equal" => [true],
+    ], "Preserve a subclass dateTime override with no declared arguments");
+
+    $case->add(Validator::value("2022-02-13 14:15:58")->isDateWithTime(), [
+        "equal" => [true],
+    ], "Accept a date and time with seconds through isDateWithTime");
+
+    $case->add(Validator::value("14:15")->isTime(), [
+        "equal" => [true],
+    ], "Accept hours and minutes through isTime");
+
+    $case->add(Validator::value("14:15:58")->isTime(true), [
+        "equal" => [true],
+    ], "Accept hours, minutes and seconds through isTime");
+
+    $case->add(Validator::value("1.2")->validVersion(), [
+        "equal" => [true],
+    ], "Accept a two-part version in loose mode");
+
+    $case->add(Validator::value("1.2")->validVersion(true), [
+        "equal" => [false],
+    ], "Reject a two-part version in strict mode");
+});
+
 return $unit;
