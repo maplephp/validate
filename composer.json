@@ -28,7 +28,7 @@
     "maplephp/dto": "^3.1"
   },
   "require-dev": {
-    "maplephp/unitary": "^2.0"
+    "maplephp/unitary": "^3.0"
   },
   "autoload": {
     "files": [
